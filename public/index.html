@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>P2P Send & Receive – AirDrop Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📁 P2P Send & Receive</h1>
+      <p>Direct device‑to‑device | No uploads | No room names</p>
+    </header>
+
+    <!-- Mode Selection -->
+    <div id="modeSelection" class="mode-selection">
+      <button id="sendModeBtn" class="mode-btn send-btn">📤 Send Files</button>
+      <button id="receiveModeBtn" class="mode-btn receive-btn">📥 Receive Files</button>
+    </div>
+
+    <!-- Sender UI -->
+    <div id="senderUI" class="role-ui" style="display: none;">
+      <div class="code-box">
+        <p>Share this code with receiver:</p>
+        <div id="roomCode" class="room-code">----</div>
+        <button id="copyCodeBtn" class="small-btn">Copy Code</button>
+      </div>
+      <div class="waiting">⏳ Waiting for receiver to connect...</div>
+      <div class="send-area" id="sendArea" style="display: none;">
+        <h3>📤 Send files</h3>
+        <div id="dropZone" class="drop-zone">
+          <p>Drag & drop files here<br>or <span class="browse-link">click to browse</span></p>
+          <input type="file" id="fileInput" multiple style="display: none;">
+        </div>
+        <div id="sendProgress" class="progress-container" style="display: none;">
+          <div class="queue-indicator">📋 Queue: <span id="queueCount">0</span> file(s) pending</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receiver UI -->
+    <div id="receiverUI" class="role-ui" style="display: none;">
+      <div class="code-entry">
+        <p>Enter 4‑digit code from sender:</p>
+        <input type="text" id="receiveCodeInput" maxlength="4" placeholder="e.g., 1234">
+        <button id="connectReceiveBtn">Connect</button>
+      </div>
+      <div id="receiveArea" style="display: none;">
+        <h3>📥 Received files</h3>
+        <div id="receiveList" class="receive-list">
+          <div class="placeholder">Waiting for files...</div>
+        </div>
+        <div id="receiveProgress" class="progress-container" style="display: none;"></div>
+        <div class="button-group">
+          <button id="saveAllBtn" class="save-all-btn" style="display: none;">💾 Save All (ZIP)</button>
+          <button id="saveAllIndividualBtn" class="save-all-individual-btn" style="display: none;">📁 Save All (Individual)</button>
+          <button id="clearReceivedBtn" class="clear-btn" style="display: none;">🗑️ Clear Files</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
